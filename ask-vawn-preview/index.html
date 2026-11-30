@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask Vawn</title>
+  <link rel="icon" href="../assets/images/favicon.ico">
+  <link rel="stylesheet" href="./ask-vawn.css">
+  <script defer src="./ask-vawn-config.js"></script>
+  <script defer src="./ask-vawn.js"></script>
+</head>
+<body>
+  <header class="ask-header">
+    <a class="ask-logo" href="../#intro" aria-label="vawn. — Back to portfolio">vawn.</a>
+    <a class="ask-email" href="mailto:vantc.99@gmail.com">
+      Email Vawn
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </a>
+  </header>
+  <main class="ask-vawn">
+    <section class="ask-welcome" aria-labelledby="ask-greeting">
+      <div class="ask-avatar ask-avatar-welcome" aria-hidden="true">v.</div>
+      <div class="ask-greeting">
+        <h1 id="ask-greeting">Hello, I’m Vawn.</h1>
+        <p>I build for web and mobile. What would you like to know about my work?</p>
+      </div>
+      <div class="ask-prompts ask-prompts-initial" aria-label="Suggested questions" role="group">
+        <button class="ask-prompt" type="button">What drew you to building for both web and mobile?</button>
+        <button class="ask-prompt" type="button">What do you build differently now than a year ago?</button>
+        <button class="ask-prompt" type="button">If we worked together, what could you own?</button>
+      </div>
+    </section>
+    <section class="ask-conversation" aria-labelledby="ask-conversation-title" hidden>
+      <h1 id="ask-conversation-title" class="ask-visually-hidden">Ask Vawn</h1>
+      <div class="ask-log" role="log" aria-label="Conversation"></div>
+    </section>
+    <form class="ask-composer">
+      <label for="ask-question" class="ask-visually-hidden">Your question</label>
+      <input id="ask-question" type="text" placeholder="Ask Vawn a question…" autocomplete="off" enterkeyhint="send">
+      <button class="ask-send" type="submit" aria-label="Send">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </form>
+    <div class="ask-feedback">
+      <div class="ask-verification"></div>
+      <p class="ask-status" id="ask-status" role="status"></p>
+      <button class="ask-prompt ask-retry" type="button" hidden>Retry</button>
+    </div>
+    <noscript>Enable JavaScript to send a question.</noscript>
+  </main>
+  <template id="ask-portfolio-source">
+    <a class="ask-source ask-portfolio-source" href="../#intro">
+      <div class="ask-source-preview" aria-hidden="true">
+        <span class="ask-source-logo">vawn.</span>
+        <div class="ask-source-hero">Hello, I’m vawn.<span></span></div>
+        <div class="ask-source-rule"></div>
+      </div>
+      <div class="ask-source-copy">
+        <span class="ask-source-kicker">From my portfolio</span>
+        <span class="ask-source-title">One site, two reading directions</span>
+        <span class="ask-source-description">HTML, CSS and vanilla JavaScript</span>
+      </div>
+    </a>
+    <div class="ask-prompts ask-prompts-followup" aria-label="Suggested follow-up questions" role="group">
+      <button class="ask-prompt" type="button">Can I see the mobile layout?</button>
+      <button class="ask-prompt" type="button">How does keyboard navigation work?</button>
+    </div>
+  </template>
+</body>
+</html>
