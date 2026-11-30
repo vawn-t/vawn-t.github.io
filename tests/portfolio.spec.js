@@ -2,6 +2,7 @@ const { test: base, expect } = require('@playwright/test');
 
 const chapters = ['intro', 'about', 'skills', 'contact'];
 const chapterLink = (page, id) => page.locator(`.chapter-nav a[href="#${id}"]`);
+const chapterHeading = (page, id) => page.locator(`#${id}`).getByRole('heading', { level: id === 'intro' ? 1 : 2 });
 
 // These tests must never read/write the production guestbook. Guard every context,
 // including wedding smoke tests; service workers are disabled in the config.
@@ -80,7 +81,7 @@ test('desktop: all four chapter links, explore link and persistent header', asyn
   for (const id of chapters) {
     await navigate(page, id);
     await expect(page.locator('.site-header')).toBeInViewport({ ratio: 1 });
-    await expect(page.locator(`#${id} :is(h1,h2)`)).toBeInViewport();
+    await expect(chapterHeading(page, id)).toBeInViewport();
   }
   await page.locator('.wordmark').click();
   await activeChapter(page, 'intro');
@@ -361,7 +362,7 @@ test('reduced motion: content and navigation remain available', async ({ page })
   await openPortfolio(page);
   for (const id of chapters) {
     await navigate(page, id);
-    await expect(page.locator(`#${id} :is(h1,h2)`)).toBeVisible();
+    await expect(chapterHeading(page, id)).toBeVisible();
   }
   const behavior = await page.locator('.chapters').evaluate(el => getComputedStyle(el).scrollBehavior);
   expect(behavior, 'Reduced motion disables CSS smooth scrolling').not.toBe('smooth');
@@ -394,7 +395,7 @@ test.describe('progressive enhancement (JavaScript disabled)', () => {
       for (const id of chapters) {
         await chapterLink(page, id).click();
         await expect(page).toHaveURL(new RegExp(`#${id}$`));
-        await expect(page.locator(`#${id} :is(h1,h2)`)).toBeInViewport();
+        await expect(chapterHeading(page, id)).toBeInViewport();
         await expect(page.locator(`#${id}`)).toBeVisible();
       }
       await expect(page.locator('.email-link')).toBeInViewport();

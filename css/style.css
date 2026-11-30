@@ -213,6 +213,10 @@ a:hover {
 	justify-content: space-between;
 }
 
+.intro {
+	gap: 32px;
+}
+
 .intro-title {
 	display: flex;
 	flex-direction: column;
@@ -238,10 +242,22 @@ a:hover {
 
 .intro-bottom {
 	display: flex;
-	align-items: flex-end;
+	align-items: flex-start;
 	justify-content: space-between;
-	gap: 40px;
+	gap: clamp(20px, 4vw, 60px);
 	width: 100%;
+}
+
+.intro-copy {
+	display: grid;
+	gap: 16px;
+	align-self: end;
+}
+
+.intro-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 20px;
 }
 
 .intro-description {
@@ -250,7 +266,8 @@ a:hover {
 	line-height: 34px;
 }
 
-.explore-link {
+.explore-link,
+.intro-email {
 	display: inline-flex;
 	flex: none;
 	align-items: center;
@@ -268,6 +285,92 @@ a:hover {
 	font-weight: 500;
 	line-height: 80px;
 	letter-spacing: -0.04em;
+}
+
+.ask-vawn-entry {
+	flex: 1 1 460px;
+	display: grid;
+	justify-items: start;
+	gap: 12px;
+	min-width: 0;
+	width: 100%;
+	max-width: 540px;
+}
+
+.ask-entry-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 44px;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.ask-entry-link span {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 40px;
+	border-radius: 12px 12px 12px 0;
+	background: #20231f;
+	color: #ffc300;
+	font-size: 24px;
+	font-weight: 700;
+}
+
+.ask-entry-prompts:not([hidden]) {
+	display: grid;
+	justify-items: start;
+	gap: 8px;
+}
+
+.ask-entry-prompts button {
+	min-height: 44px;
+	max-width: 100%;
+	padding: 8px 16px;
+	border: 1px solid #cbbfae;
+	border-radius: 12px;
+	background: #fffaf1;
+	color: #362738;
+	font: 500 16px/23px Figtree, sans-serif;
+	text-align: start;
+	cursor: pointer;
+}
+
+.ask-entry-prompts button:hover { background: #fae1a5; }
+
+.ask-entry-form:not([hidden]) {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	padding: 8px 8px 8px 20px;
+	border: 1px solid #aca096;
+	border-radius: 16px;
+	background: #fffdf8;
+}
+
+.ask-entry-form input {
+	flex: 1;
+	min-width: 0;
+	border: 0;
+	background: transparent;
+	color: #4c3d4c;
+	font: 400 17px/26px Figtree, sans-serif;
+}
+
+.ask-entry-form button {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 10px;
+	background: #ffc300;
+	color: #332035;
+	cursor: pointer;
 }
 
 .about {
@@ -502,16 +605,26 @@ a:hover {
 
 	.intro {
 		min-height: 680px;
+		gap: 32px;
 	}
 
 	.intro h1 {
-		font-size: 92px;
-		line-height: 96px;
+		font-size: clamp(53px, 16.5vw, 92px);
+		line-height: 1.045;
 	}
 
 	.intro-bottom {
 		flex-direction: column;
 		align-items: flex-start;
+		gap: 28px;
+	}
+
+	.intro-copy {
+		align-self: start;
+	}
+
+	.ask-vawn-entry {
+		flex-basis: auto;
 	}
 
 	.chapter h2 {

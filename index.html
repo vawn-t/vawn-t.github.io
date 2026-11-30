@@ -23,6 +23,7 @@
     <link rel="preload" href="./assets/fonts/Figtree-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="./css/style.css" />
     <script src="./js/main.js" defer></script>
+    <script src="./js/ask-vawn-entry.js" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -60,8 +61,29 @@
           <div class="intro-accent" aria-hidden="true"></div>
         </div>
         <div class="intro-bottom">
-          <p class="intro-description">Building for the web. Creating for mobile. Always learning.</p>
-          <a class="explore-link" href="#about">Scroll to explore <span class="explore-arrow" aria-hidden="true">→</span></a>
+          <div class="intro-copy">
+            <p class="intro-description">Building for the web. Creating for mobile. Always learning.</p>
+            <div class="intro-links">
+              <a class="explore-link" href="#about">Scroll to explore <span aria-hidden="true">→</span></a>
+              <a class="intro-email" href="mailto:vantc.99@gmail.com">Email Vawn</a>
+            </div>
+          </div>
+          <section class="ask-vawn-entry" aria-label="Ask Vawn">
+            <a class="ask-entry-link" href="./ask-vawn/">
+              <span aria-hidden="true">v.</span> Ask Vawn
+            </a>
+            <div class="ask-entry-prompts" role="group" aria-label="Suggested questions" hidden>
+              <button type="button">What drew you to building for both web and mobile?</button>
+              <button type="button">What do you build differently now than a year ago?</button>
+              <button type="button">If we worked together, what could you own?</button>
+            </div>
+            <form class="ask-entry-form" hidden>
+              <input type="text" aria-label="Ask Vawn a question" placeholder="Ask Vawn a question…" autocomplete="off" enterkeyhint="send" />
+              <button type="submit" aria-label="Send question">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+            </form>
+          </section>
         </div>
       </section>
 
