@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive two-colour print proof by Vawn. Shift the ultramarine plate to see what the inks make together.">
+  <title>Misprint Studio — Vawn</title>
+  <link rel="icon" href="../assets/images/favicon.ico">
+  <link rel="stylesheet" href="./studio.css">
+  <script src="./studio.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="../#intro" aria-label="Vawn, back to intro">vawn.</a>
+    <a href="../#contact">Let's talk <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <nav class="editions" aria-label="Interactive editions">
+    <p>Play the work.</p>
+    <ul>
+      <li><a href="#work" aria-current="page"><small>01</small> Misprint Studio</a></li>
+      <li><span class="pending" aria-label="02 Type Break, not in this preview"><small>02</small> Type Break</span></li>
+      <li><span class="pending" aria-label="03 Field Frequency, not in this preview"><small>03</small> Field Frequency</span></li>
+    </ul>
+  </nav>
+
+  <main id="work" class="work" aria-labelledby="studio-title">
+    <div class="intro">
+      <p class="label">01 / 03 · INTERACTIVE EDITION</p>
+      <h1 id="studio-title">MISPRINT <span>STUDIO.</span></h1>
+      <p class="lede">Two inks. One sheet. Pull the blue plate out of place and see what the overlap makes.</p>
+    </div>
+
+    <section class="press" aria-label="Two-colour print proof">
+      <div class="sheet">
+        <div class="sheet-head label"><span>VAWN PRESS / FORM STUDIES</span><span>PL. 02</span></div>
+        <svg id="proof" viewBox="0 0 620 390" role="img" aria-labelledby="proof-title">
+          <title id="proof-title">A contour print in vermilion and ultramarine</title>
+          <use href="./plates.svg#vermilion" class="vermilion-plate"/>
+          <g id="blue-plate">
+            <use href="./plates.svg#ultramarine" class="blue-ink"/>
+            <g id="crosshair" aria-hidden="true">
+              <rect x="500" y="134" width="112" height="112" fill="transparent"/>
+              <g class="registration-halo">
+                <circle cx="556" cy="190" r="17"/>
+                <path d="M537 190h38m-19-19v38"/>
+              </g>
+              <g class="registration-blue">
+                <circle cx="556" cy="190" r="17"/>
+                <path d="M537 190h38m-19-19v38"/>
+              </g>
+            </g>
+          </g>
+          <path class="registration-fixed" d="M10 26V10h16m568 0h16v16m0 338v16h-16m-568 0H10v-16m38-174h18m-9-9v18"/>
+        </svg>
+        <div class="sheet-foot"><span>PHASE SHIFT</span><span class="label">TWO-COLOUR PROOF</span></div>
+      </div>
+      <div class="readout">
+        <p class="drag-note" id="drag-note" hidden><span aria-hidden="true">⊕</span> Drag the blue crosshair</p>
+        <output aria-label="Plate offset" aria-live="off" id="offset">X +28 Y −08</output>
+      </div>
+      <div class="controls" id="controls" role="group" aria-label="Adjust blue plate without dragging" hidden>
+        <button type="button" data-x="-8" data-y="0" aria-label="Move plate left">←</button>
+        <button type="button" data-x="0" data-y="-8" aria-label="Move plate up">↑</button>
+        <button type="button" data-x="0" data-y="8" aria-label="Move plate down">↓</button>
+        <button type="button" data-x="8" data-y="0" aria-label="Move plate right">→</button>
+        <button type="button" id="reset">Reset</button>
+      </div>
+      <p class="sr-only" id="announcement" role="status" aria-atomic="true"></p>
+    </section>
+
+    <div class="notes">
+      <div class="inks">
+        <p class="label">INK SEPARATIONS</p>
+        <ul>
+          <li><i aria-hidden="true"></i>01 Vermilion · fixed</li>
+          <li><i aria-hidden="true"></i>02 Ultramarine · movable</li>
+        </ul>
+      </div>
+      <div class="concept">
+        <p class="label">CONCEPT WORK</p>
+        <p>Fieldwork / case study <small class="pending">Not in this preview</small></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <nav class="chapters" aria-label="Portfolio chapters">
+      <a href="../#intro">01 Intro</a>
+      <a href="#work" aria-current="page">02 Work</a>
+      <a href="../#contact">03 About &amp; Contact</a>
+    </nav>
+  </footer>
+</body>
+</html>
