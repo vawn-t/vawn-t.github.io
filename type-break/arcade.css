@@ -1,0 +1,43 @@
+body { --paper: #f5f0db; }
+.work { display: grid; grid-template-columns: minmax(220px, 3fr) minmax(0, 7fr); align-items: start; gap: clamp(24px, 4vw, 56px); }
+.arcade-intro { display: grid; justify-items: start; gap: 21px; padding-top: 7px; }
+.eyebrow { display: flex; align-items: center; gap: 10px; }
+.eyebrow::before { content: ''; background: #eb4d27; width: 12px; height: 12px; }
+h1 { font-size: clamp(60px, 7.7vw, 110px); line-height: .86; letter-spacing: -.08em; font-weight: 900; }
+h1 span { display: block; }
+.lede { max-width: 27ch; font-size: clamp(17px, 2vw, 22px); line-height: 1.28; }
+.play { padding: 8px 17px; background: #ef613d; color: #211913; border: 1px solid #252620; box-shadow: 3px 3px #252620; }
+.play:hover { background: #ff805e; }
+.browse { display: grid; gap: 4px; padding-top: 10px; }
+.browse .label { color: #5c5b4c; font-size: 11px; }
+.browse a { font-weight: 700; }
+.cabinet { min-width: 0; padding: clamp(10px, 1.7vw, 24px); background: #252620; color: #f5f0db; --focus: #eccb77; }
+.machine-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; padding-bottom: 12px; font-variant-numeric: tabular-nums; }
+.machine-head output { color: #eccb77; }
+.arena { position: relative; background: radial-gradient(ellipse at 50% 75%, #34362a, #252620 64%); }
+#board { display: block; width: 100%; }
+#bricks rect { fill: #eccb77; rx: 3; }
+#bricks g:nth-child(n+6) rect, #paddle path { fill: #ef613d; }
+#bricks g:nth-child(8) rect, #paddle rect { fill: #f5f0db; }
+#bricks text { fill: #252620; font: 900 61px Figtree, sans-serif; text-anchor: middle; dominant-baseline: central; }
+#bricks g.broken rect { fill: none; stroke: #888571; stroke-dasharray: 4 5; }
+#bricks .broken text { opacity: 0; }
+.field-line { fill: none; stroke: #565649; stroke-dasharray: 2 6; }
+#ball { fill: #eccb77; }
+.paddle-zone { position: absolute; inset: 70% 0 0; cursor: ew-resize; touch-action: none; }
+.machine-foot { min-height: 68px; border-top: 1px solid #696754; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+#controls-hint { color: #d8d4c1; font-size: 14px; }
+kbd { font-family: var(--mono); padding: 1px 3px; border: 1px solid #85816f; border-radius: 2px; }
+#game-status { color: #eccb77; margin-top: 4px; }
+.game-buttons { display: flex; gap: 5px; }
+.game-buttons button { min-width: 44px; padding: 0 7px; border: 1px solid #888571; background: #35362d; color: #f5f0db; }
+.game-buttons button:hover { background: #4c4e41; }
+@media (max-width: 740px) {
+  .work { grid-template-columns: minmax(0, 1fr); }
+  .arcade-intro { gap: 14px; }
+  h1 { font-size: clamp(50px, 11vw, 75px); }
+  h1 span { display: inline; }
+  .lede { max-width: 41ch; }
+  .browse { display: none; }
+  .machine-foot { flex-wrap: wrap; }
+}

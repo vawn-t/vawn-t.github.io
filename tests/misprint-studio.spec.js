@@ -42,9 +42,8 @@ test('keyboard controls nudge the print, announce the offset, and reset it', asy
   await expect(readout(page)).toHaveText('X +28 Y −08');
 });
 
-test('the supported contact link works; unavailable editions are not links', async ({ page }) => {
+test('the supported contact link works', async ({ page }) => {
   await page.goto(route);
-  await expect(page.getByRole('navigation', { name: 'Interactive editions' }).getByRole('link')).toHaveCount(1);
   await page.getByRole('link', { name: "Let's talk" }).click();
   await expect(page).toHaveURL(/\/#contact$/);
   await expect(page.locator('#contact')).toBeVisible();

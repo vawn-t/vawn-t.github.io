@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tune a fictional receiver to discover two portfolio concepts by Vawn.">
+  <title>Field Frequency - Vawn</title>
+  <link rel="icon" href="../assets/images/favicon.ico">
+  <link rel="stylesheet" href="../css/work-editions.css">
+  <link rel="stylesheet" href="./receiver.css">
+  <script type="module" src="./receiver.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="../#intro">vawn.</a>
+    <a href="../#contact">Let's talk &#8599;</a>
+  </header>
+  <nav class="editions" aria-label="Interactive editions">
+    <p>Play the work.</p>
+    <ul>
+      <li><a href="../misprint-studio/"><small>01</small> Misprint Studio</a></li>
+      <li><a href="../type-break/"><small>02</small> Type Break</a></li>
+      <li><a href="./" aria-current="page"><small>03</small> Field Frequency</a></li>
+      <li><a href="../launchpad/"><small>04</small> Launchpad</a></li>
+    </ul>
+  </nav>
+  <main class="work" id="work">
+    <header class="receiver-intro">
+      <div><p class="label">03 / 04 &middot; Radio experiment</p><h1>Field frequency.</h1></div>
+      <p>A concept project on each station. Turn the dial and see what comes through.</p>
+    </header>
+
+    <section class="receiver" aria-label="Field receiver" data-locked="true" data-channel="01">
+      <div class="receiver-head label"><span>V-02 / Field receiver</span><span id="lock" role="status">Signal lock</span></div>
+      <div class="hardware">
+        <div class="display">
+          <div class="display-head label"><span id="station-id">FM band / Station 01</span><span>88–108</span></div>
+          <div class="display-middle">
+            <div class="frequency"><output id="frequency" for="tuner" aria-live="off">94.7</output> <span>MHz</span></div>
+            <svg class="signal" viewBox="0 0 300 70" aria-hidden="true" fill="none">
+              <path class="signal-axis" d="M0 35H300"/>
+              <path class="faint-signal" d="M0 34l10 2 10-4 10 6 10-3 10-1 10 2 10-4 10 6 10-3 10-1 10 2 10-4 10 6 10-3 10-1 10 2 10-4 10 6 10-3 10-1 10 2 10-4 10 6 10-3 10-1 10 2 10-4 10 6 10-3 10-1"/>
+              <path class="station-signal" d="M1 26v18m5-34v50m5-46v42m5-54v66m5-58v50m5-38v26m5-50v64m5-43v22m5-31v40m5-35v30m5-43v56m5-41v26m5-36v46m5-35v24m5-30v36m5-30v24m5-21v18m5-20v22m5-16v10m5-13v16m5-13v10m5-9v8m5-7v6m5-6v6m5-5v4m5-4v4m5-4v4m5-5v6m5-6v6m5-7v8m5-8v8m5-11v14m5-14v14m5-20v26m5-19v12m5-26v40m5-33v26m5-42v58m5-48v38m5-36v34m5-43v52m5-57v62m5-49v36m5-50v64m5-43v22m5-38v54m5-60v66m5-50v34m5-42v50m5-45v40m5-33v26m5-36v46m5-34v22m5-29v36m5-29v22m5-20v18m5-20v22m5-16v10m5-13v16m5-13v10m5-8v6m5-6v6"/>
+            </svg>
+          </div>
+          <div class="scale">
+            <label class="label" for="tuner">Tune frequency</label>
+            <input type="range" min="880" max="1080" step="1" value="947" id="tuner" aria-describedby="tune-help">
+            <div class="scale-labels label" aria-hidden="true"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>
+          </div>
+        </div>
+        <div class="dial-area">
+          <div class="dial" id="dial" aria-hidden="true"><span class="dial-needle"></span></div>
+          <p id="tune-help"><span class="label">Drag to tune</span><br>Or use the slider and arrow keys.</p>
+        </div>
+      </div>
+      <div class="presets" role="group" aria-label="Station presets">
+        <span class="label">Presets</span>
+        <button type="button" data-frequency="947" aria-pressed="true">94.7 <span>Fieldwork</span></button>
+        <button type="button" data-frequency="1023" aria-pressed="false">102.3 <span>Trace</span></button>
+      </div>
+      <noscript><p>Enable JavaScript to tune between stations.</p></noscript>
+    </section>
+
+    <div class="reception" aria-label="Station notes">
+      <article id="fieldwork" class="station">
+        <p class="label">Now receiving / Concept project</p>
+        <h2>Fieldwork</h2>
+        <p>Field notes that stay with you, even off the grid.</p>
+        <details><summary>Open Fieldwork concept</summary><p>An offline-first notebook concept. Capture observations without a connection and keep them on the device until you have signal again.</p></details>
+      </article>
+      <article id="trace" class="station" hidden>
+        <p class="label">Now receiving / Concept project</p>
+        <h2>Trace</h2>
+        <p>Answers that make it easy to see where they came from.</p>
+        <details><summary>Open Trace concept</summary><p>A research interface concept that puts source references alongside answers, so readers can follow the evidence and check it themselves.</p></details>
+      </article>
+      <article id="off-air" class="station" hidden>
+        <p class="label">Now receiving / No signal</p>
+        <h2>Between stations.</h2>
+        <p>Keep tuning, or jump to Fieldwork at 94.7 or Trace at 102.3.</p>
+      </article>
+      <div class="next-station" id="next-station">
+        <p class="label" id="next-band">Next station / 102.3</p>
+        <button type="button" id="next" aria-describedby="next-band">Tune to Trace</button>
+      </div>
+    </div>
+  </main>
+  <footer><nav class="chapters" aria-label="Portfolio chapters">
+    <a href="../#intro">01 Intro</a><a href="#work" aria-current="page">02 Work</a><a href="../#contact">03 About &amp; Contact</a>
+  </nav></footer>
+</body>
+</html>

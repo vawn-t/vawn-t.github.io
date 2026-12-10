@@ -4,5 +4,5 @@ Scope: implement the [Misprint Studio design](https://app.subframe.com/348a99d30
 
 1. Check the Subframe design at desktop and mobile widths. If the artwork changes, export the two ink paths separately into `misprint-studio/plates.svg`. Keep their original coordinates and the `620 390` view box; the blue path already includes the default visual offset.
 2. Run `python3 -m http.server 4173 --bind 127.0.0.1` from the portfolio root, then open `http://127.0.0.1:4173/misprint-studio/`. Check both layers render, the blue crosshair remains visible over the artwork, and the proof precedes the notes on mobile.
-3. Run `npm test -- tests/misprint-studio.spec.js`, then `npm test` for the full suite. Check drag and reset, keyboard nudges, and touch drag on a narrow viewport. Use the direct route for review; Type Break, Field Frequency, and Fieldwork are intentionally not linked until their web pages exist.
+3. Run `npm test -- tests/misprint-studio.spec.js`, then `npm test` for the full suite. Check drag and reset, keyboard nudges, and touch drag on a narrow viewport. The Play the work links lead to the four standalone editions; the full Fieldwork case study is not part of this preview.
 4. Capture the running page at desktop and mobile widths for review. Release is separate: obtain approval before committing or pushing. A push to `main` triggers GitHub Pages deployment.

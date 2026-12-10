@@ -1,0 +1,6 @@
+# Launchpad: play, edit, verify
+
+1. From the portfolio repo, run `python3 -m http.server 4173 --bind 127.0.0.1`. Open `http://127.0.0.1:4173/misprint-studio/` and select **04 Launchpad** under **Play the work**.
+2. Choose a preset and start its backing loop. Focus the deck and play `1`, then `Q W E R` in time with the beat lights. On a phone, tap the drums, choose a note bank, and tap or slide across the note strip. **16 pads** restores the full grid without stopping the loop. Stop the loop or press `Esc` with a pad or the deck focused. Playing a pad or the loop is what enables sound; the page should be silent on load, when hidden, and after Stop.
+3. To edit a preset, use `launchpad/presets.js`: a tempo, a MIDI root, four scale offsets, and one bar of 16 steps. Each step holds zero or more pad indexes from `0` to `15`. The instrument synthesizes the sounds locally. The presets are original grooves, not covers or recordings; only add third-party tracks or stems if their web use is cleared.
+4. Run `npm test -- tests/launchpad.spec.js tests/misprint-studio.spec.js`. Verify keyboard and touch input, looping, switching presets, Stop, and navigation between the pages. Confirm the audio output in a real browser, not only the pad visuals.
