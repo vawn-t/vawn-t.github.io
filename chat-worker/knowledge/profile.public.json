@@ -1,0 +1,33 @@
+{
+  "version": "1",
+  "entries": [
+    {
+      "id": "about",
+      "topic": "Public identity and developer focus",
+      "facts": ["Vawn Tran also goes by vawn.", "Vawn works with React and React Native and is expanding into Node.js, back-end development and database design."],
+      "sourceId": "about",
+      "reviewedAt": null
+    },
+    {
+      "id": "skills",
+      "topic": "Published skills",
+      "facts": ["Advanced: HTML5/CSS3, JavaScript, React and React Native.", "Intermediate: Next.js and English.", "Currently learning: Node.js and SQL."],
+      "sourceId": "skills",
+      "reviewedAt": null
+    },
+    {
+      "id": "contact",
+      "topic": "Public contact",
+      "facts": ["The Contact section lists email, GitHub, LinkedIn and Instagram.", "The published email is vantc.99@gmail.com. The public handles are vawn-t on GitHub, vawn on LinkedIn, and vawnnn on Instagram."],
+      "sourceId": "contact",
+      "reviewedAt": null
+    },
+    {
+      "id": "portfolio",
+      "topic": "Building the current public portfolio and how its interface works",
+      "facts": ["Vawn's portfolio is a working interface built with HTML, CSS and vanilla JavaScript.", "Its four chapters run horizontally on desktop and stack vertically on mobile.", "Each chapter has a shareable link; Contact can be linked directly.", "Desktop visitors can navigate chapters with Left and Right arrows, Home or End, and everyone can use the chapter links or Tab to reach controls."],
+      "sourceId": "portfolio",
+      "reviewedAt": null
+    }
+  ]
+}
