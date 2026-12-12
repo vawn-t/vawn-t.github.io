@@ -36,6 +36,14 @@ test('Play the work opens Launchpad and returns to Type Break', async ({ page })
   await expect(page).toHaveURL(/\/type-break\/$/);
 });
 
+test('the default Animals track can play pads without a cached legacy script', async ({ page }) => {
+  await page.route(/\/launchpad\/launchpad\.js$/, route => route.abort());
+  await page.goto('/launchpad/');
+  await expect(page.getByRole('combobox', { name: 'Choose a track' })).toHaveValue('animals');
+  await page.getByRole('button', { name: /Bass 1, key Q/ }).click();
+  await expect(page.locator('#readout')).toHaveText(/Last hit: .*Bass 1/i);
+});
+
 test('Animals is selected by default and loads the drop only on demand', async ({ page }) => {
   const embeds = [];
   await page.route('https://www.youtube.com/embed/**', route => {
