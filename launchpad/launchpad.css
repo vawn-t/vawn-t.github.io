@@ -237,6 +237,9 @@ h1 > span { display: block; }
 }
 .pad-grid button:focus-visible { outline: 2px solid white; outline-offset: 1px; }
 .deck-foot { align-items: flex-start; padding-top: 12px; }
+.guest-clip { margin-bottom: 10px; }
+.guest-clip a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; text-decoration: underline; }
+#guest-clip-player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; border: 0; margin-top: 8px; }
 #sound-status { max-width: 48ch; color: var(--panel-muted); font-size: .875rem; }
 .last-pad { flex: 0 0 auto; max-width: 42%; text-align: right; color: var(--panel-muted); }
 #readout { display: block; color: var(--acid); overflow-wrap: anywhere; }

@@ -43,7 +43,7 @@
     <aside class="guide" aria-labelledby="guide-title">
       <h2 id="guide-title">Your first drop</h2>
       <ol id="play-guide">
-        <li>Choose a track, then select <strong>Play backing loop</strong> for a beat to play over.</li>
+        <li>Press <strong>Play drop</strong> for Animals, or choose an original track and press <strong>Play backing loop</strong>.</li>
         <li>On desktop, focus the deck and try <kbd>1</kbd> for a kick, then <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> on the beat. On a phone, tap the drums and slide across the note strip.</li>
         <li>While the loop plays, select <strong>Stop</strong>. With the deck or a pad focused, <kbd>Esc</kbd> silences everything.</li>
       </ol>
@@ -61,17 +61,23 @@
         <div class="track-field">
           <label for="preset">Choose a track</label>
           <select id="preset">
+            <option value="animals" selected>Animals - Martin Garrix</option>
             <option value="festival">Festival Drop</option>
             <option value="afterhours">Afterhours</option>
             <option value="neon">Neon Lift</option>
           </select>
         </div>
-        <button type="button" id="transport">Play backing loop</button>
+        <button type="button" id="transport" aria-controls="guest-clip-player" aria-expanded="false">Play drop</button>
       </div>
 
       <div class="track-display">
-        <p id="track-name">Festival Drop</p>
-        <p id="track-info">EDM / 130 BPM. A big-room drop with punchy downbeats and a clipped lead.</p>
+        <p id="track-name">Animals</p>
+        <p id="track-info">Martin Garrix / First drop / 1:53-2:30</p>
+      </div>
+
+      <div class="guest-clip" id="guest-clip">
+        <a href="https://www.youtube.com/watch?v=DuFUtL8zUAk&amp;t=113s" target="_blank" rel="noopener">Open at the drop on YouTube &#8599;</a>
+        <div id="guest-clip-player" hidden></div>
       </div>
 
       <div class="phone-layout" id="layout-picker" role="group" aria-label="Playing layout" hidden>
@@ -124,7 +130,7 @@
       </div>
 
       <div class="deck-foot">
-        <p id="sound-status" role="status" aria-live="polite" aria-atomic="true">Sound is off. Play a pad or start the backing loop to hear it.</p>
+        <p id="sound-status" role="status" aria-live="polite" aria-atomic="true">Sound is off. Press Play drop or tap a pad.</p>
         <p class="last-pad" id="readout" aria-live="off">Last hit: none</p>
       </div>
     </section>

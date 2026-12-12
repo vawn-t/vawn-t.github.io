@@ -36,6 +36,36 @@ test('Play the work opens Launchpad and returns to Type Break', async ({ page })
   await expect(page).toHaveURL(/\/type-break\/$/);
 });
 
+test('Animals is selected by default and loads the drop only on demand', async ({ page }) => {
+  const embeds = [];
+  await page.route('https://www.youtube.com/embed/**', route => {
+    embeds.push(new URL(route.request().url()));
+    return route.fulfill({ contentType: 'text/html', body: '<title>Video fixture</title>' });
+  });
+  await page.goto('/launchpad/');
+  const tracks = page.getByRole('combobox', { name: 'Choose a track' });
+  const player = page.locator('#guest-clip-player iframe');
+  await expect(tracks).toHaveValue('animals');
+  await expect(player).toHaveCount(0);
+  expect(embeds).toHaveLength(0);
+  await page.getByRole('button', { name: 'Play drop' }).click();
+  await expect(player).toBeVisible();
+  await expect.poll(() => embeds.length).toBe(1);
+  expect(embeds[0].pathname).toBe('/embed/DuFUtL8zUAk');
+  expect(embeds[0].searchParams.get('start')).toBe('113');
+  expect(embeds[0].searchParams.get('end')).toBe('150');
+  await page.getByRole('button', { name: 'Stop', exact: true }).click();
+  await expect(player).toHaveCount(0);
+  await page.getByRole('button', { name: 'Play drop' }).click();
+  await expect(player).toBeVisible();
+  await tracks.selectOption('festival');
+  await expect(player).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /Open at the drop/ })).toBeHidden();
+  const backingLoop = page.getByRole('button', { name: 'Play backing loop' });
+  await backingLoop.click();
+  await expect(page.getByText(/Playing Festival Drop/)).toBeVisible();
+});
+
 test('letter shortcuts are scoped to the instrument; focused pads use native keyboard activation', async ({ page }) => {
   await page.goto('/launchpad/');
   await expect(page.getByRole('group', { name: 'Playing layout' })).toBeHidden();
@@ -59,6 +89,7 @@ test('letter shortcuts are scoped to the instrument; focused pads use native key
 test('the backing loop plays, lights the beat, stops on preset change, and restarts', async ({ page }) => {
   await monitorAudio(page);
   await page.goto('/launchpad/');
+  await page.getByRole('combobox', { name: 'Choose a track' }).selectOption('festival');
   const transport = page.getByRole('button', { name: 'Play backing loop' });
   const status = page.locator('#sound-status');
   await expect(transport).toBeVisible();
@@ -107,6 +138,7 @@ test.describe('touch', () => {
     await page.getByLabel('01 / Notes').selectOption('chord');
     await page.getByRole('button', { name: 'Sweep', exact: true }).tap();
     await expect(page.locator('#readout')).toHaveText('Last hit: Sweep');
+    await page.getByRole('combobox', { name: 'Choose a track' }).selectOption('festival');
     await page.getByRole('button', { name: 'Play backing loop' }).tap();
     await expect(page.locator('#sound-status')).toHaveText(/Playing Festival Drop/);
     await page.getByRole('button', { name: '16 pads' }).tap();

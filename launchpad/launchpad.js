@@ -4,6 +4,9 @@ import { presets } from './presets.js';
 const instrument = document.getElementById('instrument');
 const presetPicker = document.getElementById('preset');
 const transport = document.getElementById('transport');
+const guestClip = document.getElementById('guest-clip');
+const guestTrackSelected = () => presetPicker.value === 'animals';
+const guestClipPlayer = document.getElementById('guest-clip-player');
 const soundStatus = document.getElementById('sound-status');
 const readout = document.getElementById('readout');
 const trackName = document.getElementById('track-name');
@@ -23,7 +26,7 @@ const lamps = [...instrument.querySelectorAll('[data-beat]')];
 const hotkeys = new Map(pads.map(pad => [pad.getAttribute('aria-keyshortcuts').toUpperCase(), pad]));
 const audio = createLaunchpadAudio();
 const flashes = new Map();
-let preset = presets[presetPicker.value];
+let preset = presets[presetPicker.value] ?? presets.festival;
 let loopRequested = false;
 let soundReady = false;
 let soundRevision = 0;
@@ -32,8 +35,17 @@ let stroke = null;
 let ignoreStripClick = false;
 
 function renderPreset() {
-  trackName.textContent = preset.name;
-  trackInfo.textContent = `${preset.genre} / ${preset.bpm} BPM. ${preset.description}`;
+  const guest = guestTrackSelected();
+  guestClip.hidden = !guest;
+  trackName.textContent = guest ? 'Animals' : preset.name;
+  if (guest) {
+    transport.setAttribute('aria-controls', 'guest-clip-player');
+    transport.setAttribute('aria-expanded', 'false');
+  } else {
+    transport.removeAttribute('aria-controls');
+    transport.removeAttribute('aria-expanded');
+  }
+  trackInfo.textContent = guest ? 'Martin Garrix / First drop / 1:53-2:30' : `${preset.genre} / ${preset.bpm} BPM. ${preset.description}`;
 }
 
 function lightBeat(beat) {
@@ -41,6 +53,9 @@ function lightBeat(beat) {
 }
 
 function stop(message) {
+  guestClipPlayer.replaceChildren();
+  guestClipPlayer.hidden = true;
+  if (guestTrackSelected()) transport.setAttribute('aria-expanded', 'false');
   soundRevision += 1;
   stroke = null;
   loopRequested = false;
@@ -52,12 +67,25 @@ function stop(message) {
     pad.classList.remove('is-hit');
   }
   flashes.clear();
-  transport.textContent = 'Play backing loop';
+  transport.textContent = guestTrackSelected() ? 'Play drop' : 'Play backing loop';
   soundStatus.textContent = message;
 }
 
+function openGuestClip() {
+  const frame = document.createElement('iframe');
+  frame.src = 'https://www.youtube.com/embed/DuFUtL8zUAk?start=113&end=150&autoplay=1';
+  frame.title = 'Animals by Martin Garrix, first drop';
+  frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  guestClipPlayer.replaceChildren(frame);
+  guestClipPlayer.hidden = false;
+  transport.setAttribute('aria-expanded', 'true');
+  transport.textContent = 'Stop';
+  soundStatus.textContent = 'Drop player open. Use the YouTube link if the clip cannot play here.';
+}
+
 function unavailable() {
-  stop('Sound could not start. Tap a pad or Play backing loop to try again.');
+  stop('Sound could not start. Tap a pad to try again.');
 }
 
 async function hit(pad, index = Number(pad.dataset.pad)) {
@@ -82,10 +110,11 @@ async function hit(pad, index = Number(pad.dataset.pad)) {
 }
 
 transport.addEventListener('click', async () => {
-  if (loopRequested) {
+  if (loopRequested || !guestClipPlayer.hidden) {
     stop('Stopped. Play any pad to keep jamming.');
     return;
   }
+  if (guestTrackSelected()) return openGuestClip();
   const revision = soundRevision;
   loopRequested = true;
   transport.textContent = 'Stop';
@@ -101,8 +130,8 @@ transport.addEventListener('click', async () => {
 });
 
 presetPicker.addEventListener('change', () => {
-  preset = presets[presetPicker.value];
-  stop(`${preset.name} selected. Press Play backing loop or play a pad.`);
+  preset = presets[presetPicker.value] ?? presets.festival;
+  stop(guestTrackSelected() ? 'Animals selected. Press Play drop or play a pad.' : `${preset.name} selected. Press Play backing loop or play a pad.`);
   renderPreset();
 });
 
