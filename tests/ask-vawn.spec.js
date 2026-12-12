@@ -23,7 +23,7 @@ async function setup(page, { config = { apiBaseUrl: api, turnstileSiteKey: 'publ
     const url = new URL(req.url());
     if (url.href === challenge || url.pathname.startsWith('/v1/')) events.push(url.pathname);
   });
-  if (config) await page.route('**/js/ask-vawn-config.js', route => route.fulfill({
+  await page.route('**/js/ask-vawn-config.js', route => route.fulfill({
     contentType: 'application/javascript', body: `window.ASK_VAWN_CONFIG = ${JSON.stringify(config)};`,
   }));
   await page.route(challenge, route => verify === 'blocked' ? route.abort('blockedbyclient') : route.fulfill({
@@ -88,7 +88,7 @@ for (const width of [1440, 390]) {
     await capture(page, `conversation-${width}`);
     await button(page, followup).click();
     await expect(log(page)).toContainText('The chapters stack on mobile.');
-    await expect(log(page).getByRole('link', { name: 'Source: About Vawn' })).toHaveAttribute('href', '../#about');
+    await expect(log(page).getByRole('link', { name: 'Source: About Vawn' })).toHaveAttribute('href', '../#intro');
     await field(page).fill('What else?');
     await button(page, 'Send').click();
     await expect(log(page)).toContainText('Not in the public profile: Not published.');

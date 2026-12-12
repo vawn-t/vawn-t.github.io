@@ -35,7 +35,8 @@
 		}
 
 		function hashIndex() {
-			return chapters.findIndex((chapter) => chapter.id === fragmentId(location.hash));
+			const id = fragmentId(location.hash);
+			return chapters.findIndex((chapter) => chapter.id === (id === 'about' ? 'play-the-work' : id));
 		}
 
 		function setActive(index) {

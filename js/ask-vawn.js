@@ -5,7 +5,7 @@
   const turnstileScript = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
   const handoffKey = 'ask-vawn:handoff';
   const sources = new Map([
-    ['about', { label: 'About Vawn', href: '../#about' }],
+    ['about', { label: 'About Vawn', href: '../#intro' }],
     ['skills', { label: 'Vawn’s skills', href: '../#skills' }],
     ['contact', { label: 'Contact Vawn', href: '../#contact' }],
     ['portfolio', { template: 'ask-portfolio-source' }],
