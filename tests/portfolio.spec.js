@@ -15,17 +15,17 @@ for (const width of [390, 1440]) {
     await page.goto('/');
     expect(requests).toEqual([]);
     await page.getByRole('link', { name: width === 390 ? 'Play the work' : '02 Play the work', exact: true }).click();
-    await expect(page).toHaveURL(/\/misprint-studio\/$/);
-    expect(requests).toEqual(['/misprint-studio/']);
+    await expect(page).toHaveURL(/\/type-break\/$/);
+    expect(requests).toEqual(['/type-break/']);
     const tabs = page.getByRole('navigation', { name: 'Interactive editions' });
-    await expect(tabs.getByRole('link', { name: /Misprint Studio/ })).toHaveAttribute('aria-current', 'page');
+    await expect(tabs.getByRole('link', { name: /Type Break/ })).toHaveAttribute('aria-current', 'page');
     await tabs.getByRole('link', { name: /Launchpad/ }).click();
     await expect(page).toHaveURL(/\/launchpad\/$/);
-    expect(requests).toEqual(['/misprint-studio/', '/launchpad/']);
+    expect(requests).toEqual(['/type-break/', '/launchpad/']);
     await page.getByRole('navigation', { name: 'Portfolio chapters' }).getByRole('link', { name: '03 Skills' }).click();
     await expect(page).toHaveURL(/#skills$/);
     await page.goto('/#play-the-work');
-    await expect(page).toHaveURL(/\/misprint-studio\/$/);
+    await expect(page).toHaveURL(/\/type-break\/$/);
   });
 }
 

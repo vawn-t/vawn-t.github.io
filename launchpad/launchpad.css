@@ -7,14 +7,14 @@
 
 @font-face {
   font-family: 'Barlow Condensed';
-  src: url('../misprint-studio/barlow-condensed.woff2') format('woff2');
+  src: url('../assets/fonts/barlow-condensed.woff2') format('woff2');
   font-weight: 800;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'DM Mono';
-  src: url('../misprint-studio/dm-mono.woff2') format('woff2');
+  src: url('../assets/fonts/dm-mono.woff2') format('woff2');
   font-display: swap;
 }
 

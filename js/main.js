@@ -12,7 +12,7 @@
 		const desktop = window.matchMedia('(min-width: 768px)');
 		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 		const header = document.querySelector('.site-header');
-		const workLink = document.querySelector('.chapter-nav a[href="./misprint-studio/"]');
+		const workLink = document.querySelector('.chapter-nav a[href="./type-break/"]');
 		let active = 0;
 		let destination = null;
 		let scrollFrame = 0;

@@ -27,13 +27,13 @@ async function monitorAudio(page) {
   });
 }
 
-test('Play the work opens Launchpad and returns to Misprint Studio', async ({ page }) => {
-  await page.goto('/misprint-studio/');
+test('Play the work opens Launchpad and returns to Type Break', async ({ page }) => {
+  await page.goto('/type-break/');
   await page.getByRole('navigation', { name: 'Interactive editions' }).getByRole('link', { name: /Launchpad/ }).click();
   await expect(page).toHaveURL(/\/launchpad\/$/);
   await expect(page.getByRole('heading', { level: 1, name: /Launchpad/i })).toBeVisible();
-  await page.getByRole('navigation', { name: 'Interactive editions' }).getByRole('link', { name: /Misprint Studio/ }).click();
-  await expect(page).toHaveURL(/\/misprint-studio\/$/);
+  await page.getByRole('navigation', { name: 'Interactive editions' }).getByRole('link', { name: /Type Break/ }).click();
+  await expect(page).toHaveURL(/\/type-break\/$/);
 });
 
 test('letter shortcuts are scoped to the instrument; focused pads use native keyboard activation', async ({ page }) => {

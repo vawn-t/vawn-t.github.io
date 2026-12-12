@@ -6,5 +6,5 @@ mkdir -- "$destination"
 
 git archive --format=tar HEAD -- \
   index.html .htaccess assets css js ask-vawn ask-vawn-preview \
-  field-frequency launchpad misprint-studio our-wedding type-break docs/vawn.pdf |
+  field-frequency launchpad our-wedding type-break docs/vawn.pdf |
   tar -xf - -C "$destination"

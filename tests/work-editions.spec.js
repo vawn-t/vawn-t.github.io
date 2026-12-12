@@ -1,16 +1,20 @@
 const { test, expect } = require('@playwright/test');
 
-test('all four editions link in order and identify the current page', async ({ page }) => {
+test('all three editions link in order and identify the current page', async ({ page }) => {
   const editions = page.getByRole('navigation', { name: 'Interactive editions' });
-  const routes = ['/misprint-studio/', '/type-break/', '/field-frequency/', '/launchpad/'];
+  const routes = ['/type-break/', '/field-frequency/', '/launchpad/'];
   await page.goto(routes[0]);
-  for (const index of [0, 1, 2, 3, 0]) {
+  for (const index of [0, 1, 2, 0]) {
     if (!page.url().endsWith(routes[index])) await editions.getByRole('link').nth(index).click();
     await expect(page).toHaveURL(new RegExp(`${routes[index]}$`));
-    await expect(editions.getByRole('link')).toHaveText(['01 Misprint Studio', '02 Type Break', '03 Field Frequency', '04 Launchpad']);
+    await expect(editions.getByRole('link')).toHaveText(['01 Type Break', '02 Field Frequency', '03 Launchpad']);
     await expect(editions.locator('[aria-current="page"]')).toHaveText(/\S/);
     await expect(editions.getByRole('link').nth(index)).toHaveAttribute('aria-current', 'page');
   }
+});
+
+test('Misprint Studio is no longer served', async ({ request }) => {
+  expect((await request.get('/misprint-studio/')).status()).toBe(404);
 });
 
 test('Type Break scores a broken letter, pauses, loses a ball, and resets', async ({ page }) => {
@@ -35,23 +39,45 @@ test('Type Break scores a broken letter, pauses, loses a ball, and resets', asyn
   await expect(page.locator('#bricks .broken')).toHaveCount(0);
 });
 
-test('Field Frequency searches, tunes and opens concept notes', async ({ page }) => {
+const directoryURL = 'https://*.api.radio-browser.info/json/stations/search?*';
+const stations = [
+  { stationuuid: '7ce50274-160a-43b6-a023-782897576f9e', name: 'VOV Giao thông Hà Nội', url_resolved: 'https://radio.test/traffic.wav' },
+  { stationuuid: '3ca5b12f-75a1-45cd-87f6-181201bad084', name: 'VOV3', url_resolved: 'https://radio.test/music.wav' },
+];
+
+async function stubDirectory(page) {
+  await page.route(directoryURL, route => route.fulfill({ json: stations }));
+}
+
+test('Field Frequency tunes by keyboard, preset and scan without autoplay', async ({ page }) => {
+  await stubDirectory(page);
   await page.goto('/field-frequency/');
   const tuner = page.getByRole('slider', { name: 'Tune frequency' });
-  await expect(tuner).toHaveAttribute('aria-valuetext', '94.7 MHz, Fieldwork');
+  await expect(tuner).toHaveAttribute('aria-valuetext', '91.0 MHz, VOV Giao thông Hà Nội');
   await tuner.press('ArrowRight');
-  await expect(tuner).toHaveAttribute('aria-valuetext', '94.8 MHz, Fieldwork');
+  await expect(tuner).toHaveAttribute('aria-valuetext', '91.1 MHz, VOV Giao thông Hà Nội');
   await tuner.press('End');
-  await expect(tuner).toHaveAttribute('aria-valuetext', '108.0 MHz, no signal');
+  await expect(tuner).toHaveAttribute('aria-valuetext', '108.0 MHz, no listed station');
   await expect(page.getByRole('heading', { name: 'Between stations.' })).toBeVisible();
-  await page.getByRole('button', { name: '102.3 Trace' }).click();
-  await expect(tuner).toHaveAttribute('aria-valuetext', '102.3 MHz, Trace');
-  await page.getByText('Open Trace concept', { exact: true }).click();
-  await expect(page.getByText(/puts source references/)).toBeVisible();
-  await page.getByRole('button', { name: 'Tune to Fieldwork' }).click();
-  await expect(page.getByRole('heading', { name: 'Fieldwork', exact: true })).toBeVisible();
-  await page.goto('/field-frequency/#trace');
-  await expect(tuner).toHaveAttribute('aria-valuetext', '102.3 MHz, Trace');
+  await expect(page.getByRole('button', { name: 'Listen live' })).toBeHidden();
+  await page.getByRole('button', { name: '102.7 VOV3' }).click();
+  await expect(tuner).toHaveAttribute('aria-valuetext', '102.7 MHz, VOV3');
+  await page.getByRole('button', { name: 'Scan next listed station' }).click();
+  await expect(page.getByRole('heading', { name: 'VOV Giao thông Hà Nội', exact: true })).toBeVisible();
+  await expect(page.locator('audio')).toHaveJSProperty('currentSrc', '');
+});
+
+test('Field Frequency retries the directory and handles playback failure', async ({ page }) => {
+  let available = false;
+  await page.route(directoryURL, route => available ? route.fulfill({ json: stations }) : route.fulfill({ status: 503 }));
+  await page.route('https://radio.test/**', route => route.fulfill({ status: 503 }));
+  await page.goto('/field-frequency/');
+  await expect(page.getByRole('heading', { name: 'Directory unavailable' })).toBeVisible();
+  available = true;
+  await page.getByRole('button', { name: 'Retry station directory' }).click();
+  await page.getByRole('button', { name: 'Listen live' }).click();
+  await expect(page.getByText(/Could not play this stream/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Listen live' })).toBeVisible();
 });
 
 async function touchAcross(client, target, start, end) {
@@ -84,17 +110,18 @@ test.describe('touch editions at 320px', () => {
   });
 
   test('Field Frequency can find a station by dragging the dial', async ({ page, context }) => {
+    await stubDirectory(page);
     await page.goto('/field-frequency/');
     await page.evaluate(() => document.fonts.ready);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     const dial = page.locator('#dial');
-    await page.getByRole('button', { name: '102.3 Trace' }).tap();
-    await expect(page.getByRole('heading', { name: 'Trace', exact: true })).toBeVisible();
-    await page.getByRole('button', { name: '94.7 Fieldwork' }).tap();
-    await expect(page.getByRole('heading', { name: 'Fieldwork', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: '102.7 VOV3' }).tap();
+    await expect(page.getByRole('heading', { name: 'VOV3', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: '91.0 VOV Giao thông Hà Nội' }).tap();
+    await expect(page.getByRole('heading', { name: 'VOV Giao thông Hà Nội', exact: true })).toBeVisible();
     const { width } = await dial.boundingBox();
     const client = await context.newCDPSession(page);
-    await touchAcross(client, dial, 0.25, 0.25 + 0.38 * (width - 8) / width);
-    await expect(page.getByRole('heading', { name: 'Trace', exact: true })).toBeVisible();
+    await touchAcross(client, dial, 0.20, 0.20 + 0.585 * (width - 8) / width);
+    await expect(page.getByRole('heading', { name: 'VOV3', exact: true })).toBeVisible();
   });
 });

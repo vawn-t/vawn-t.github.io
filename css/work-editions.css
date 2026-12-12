@@ -6,7 +6,7 @@
 }
 @font-face {
   font-family: 'DM Mono';
-  src: url('../misprint-studio/dm-mono.woff2') format('woff2');
+  src: url('../assets/fonts/dm-mono.woff2') format('woff2');
   font-display: swap;
 }
 
