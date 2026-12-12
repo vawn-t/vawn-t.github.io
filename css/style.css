@@ -375,40 +375,28 @@ a:hover {
 
 .play-work {
 	background: var(--sage);
+	gap: 20px;
 }
 
-.play-work-list {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	column-gap: 48px;
+.play-work-stage {
 	width: 100%;
-	max-width: 860px;
-	padding: 0;
-	list-style: none;
 }
 
-.play-work-list a {
-	display: grid;
-	grid-template-columns: auto minmax(0, 1fr) auto;
-	gap: 16px;
-	align-items: baseline;
-	padding: 14px 8px;
-	border-top: 1px solid var(--sage-rule);
-	color: inherit;
-	font-size: clamp(18px, 2vw, 26px);
-	text-decoration: none;
+.play-work-frame {
+	width: 100%;
+	height: max(380px, calc(100svh - 420px));
+	border: 1px solid var(--sage-rule);
 }
 
-.play-work-list a:hover,
-.play-work-list a:focus-visible {
-	background: rgba(0, 0, 0, 0.07);
-}
-
-.play-work-list small,
-.play-work-index {
+.play-work-frame:not([hidden]) {
 	display: block;
-	font-size: 14px;
-	line-height: 20px;
+}
+
+.play-work-direct {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: inherit;
 }
 
 .skills {
@@ -617,8 +605,8 @@ a:hover {
 		line-height: 52px;
 	}
 
-	.play-work-list {
-		grid-template-columns: minmax(0, 1fr);
+	.play-work-frame {
+		height: clamp(420px, 66svh, 680px);
 	}
 
 	.skill-row {

@@ -5,18 +5,30 @@ const chapterLink = (page, id) => page.locator(`.chapter-nav a[href="#${id}"]`);
 const chapterHeading = (page, id) => page.locator(`#${id}`).getByRole('heading', { level: id === 'intro' ? 1 : 2 });
 
 for (const width of [390, 1440]) {
-  base(`Play the work links to all four editions at ${width}px`, async ({ page }) => {
+  base(`Play the work opens Misprint and loads other games on demand at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 850 });
-    await page.goto('/#about');
+    const requests = [];
+    page.on('request', request => {
+      const path = new URL(request.url()).pathname;
+      if (/^\/(misprint-studio|type-break|field-frequency|launchpad)\//.test(path)) requests.push(path);
+    });
+    await page.goto('/');
+    expect(requests).toEqual([]);
+    await chapterLink(page, 'play-the-work').click();
     await expect(chapterLink(page, 'play-the-work')).toHaveAttribute('aria-current', 'location');
     await expect(chapterHeading(page, 'play-the-work')).toHaveText('Play the work.');
-    const editions = page.locator('#play-the-work').getByRole('link');
-    await expect(editions).toHaveCount(4);
-    expect(await editions.evaluateAll(links => links.map(link => new URL(link.href).pathname))).toEqual([
-      '/misprint-studio/', '/type-break/', '/field-frequency/', '/launchpad/',
-    ]);
-    await editions.first().click();
-    await expect(page).toHaveURL(/\/misprint-studio\/$/);
+    const frame = page.frameLocator('.play-work-frame');
+    const tabs = frame.getByRole('navigation', { name: 'Interactive editions' });
+    await expect(tabs.getByRole('link', { name: /Misprint Studio/ })).toHaveAttribute('aria-current', 'page');
+    expect(requests).toContain('/misprint-studio/');
+    expect(requests.every(path => path.startsWith('/misprint-studio/'))).toBe(true);
+    await tabs.getByRole('link', { name: /Launchpad/ }).click();
+    await expect(tabs.getByRole('link', { name: /Launchpad/ })).toHaveAttribute('aria-current', 'page');
+    expect(requests).toContain('/launchpad/');
+    expect(requests.some(path => /^\/(type-break|field-frequency)\//.test(path))).toBe(false);
+    await expect(page).toHaveURL(/#play-the-work$/);
+    await frame.getByRole('link', { name: /Let's talk/ }).click();
+    await expect(page).toHaveURL(/#contact$/);
   });
 }
 
@@ -85,7 +97,8 @@ async function noHorizontalOverflow(page) {
 
 async function wheelOverChapters(page, deltaX, deltaY) {
   const box = await page.locator('.chapters').boundingBox();
-  await page.mouse.move(box.x + box.width / 2, Math.min(box.y + box.height / 2, 500));
+  // The game viewport handles its own scroll; the chapter gutter stays on the portfolio.
+  await page.mouse.move(box.x + 8, Math.min(box.y + box.height / 2, 500));
   await page.mouse.wheel(deltaX, deltaY);
 }
 

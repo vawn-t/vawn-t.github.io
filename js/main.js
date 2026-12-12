@@ -12,6 +12,7 @@
 		const desktop = window.matchMedia('(min-width: 768px)');
 		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 		const header = document.querySelector('.site-header');
+		const editionsFrame = main.querySelector('.play-work-frame');
 		let active = 0;
 		let destination = null;
 		let scrollFrame = 0;
@@ -41,6 +42,10 @@
 
 		function setActive(index) {
 			active = index;
+			if (chapters[index].id === 'play-the-work' && editionsFrame && !editionsFrame.hasAttribute('src')) {
+				editionsFrame.src = editionsFrame.dataset.src;
+				editionsFrame.hidden = false;
+			}
 			links.forEach((link) => {
 				const selected = fragmentId(link.hash) === chapters[index].id;
 				link.dataset.active = String(selected);
