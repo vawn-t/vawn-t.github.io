@@ -69,7 +69,7 @@ test('production CLI configuration defaults and fails closed with no secret or m
     assert.throws(() => createProductionServer({ ...env, ASK_VAWN_ALLOWED_ORIGINS }), /ASK_VAWN_ALLOWED_ORIGINS/);
   }
   assert.throws(() => readServerConfig({ ASK_VAWN_MODE: 'prod' }), /ASK_VAWN_MODE/);
-  const cliEnv = { ...process.env, ASK_VAWN_MODE: 'production' };
+  const cliEnv = { ...process.env, ASK_VAWN_MODE: 'production', OPENAI_API_KEY: fixtureApiKey };
   delete cliEnv.TURNSTILE_SECRET_KEY;
   const cli = spawnSync(process.execPath, [fileURLToPath(new URL('./ask-vawn-preview.mjs', import.meta.url))],
     { env: cliEnv, encoding: 'utf8', timeout: 3000 });
