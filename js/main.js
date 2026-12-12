@@ -12,7 +12,7 @@
 		const desktop = window.matchMedia('(min-width: 768px)');
 		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 		const header = document.querySelector('.site-header');
-		const editionsFrame = main.querySelector('.play-work-frame');
+		const workLink = document.querySelector('.chapter-nav a[href="./misprint-studio/"]');
 		let active = 0;
 		let destination = null;
 		let scrollFrame = 0;
@@ -36,16 +36,17 @@
 		}
 
 		function hashIndex() {
-			const id = fragmentId(location.hash);
-			return chapters.findIndex((chapter) => chapter.id === (id === 'about' ? 'play-the-work' : id));
+			return chapters.findIndex((chapter) => chapter.id === fragmentId(location.hash));
+		}
+
+		function redirectLegacyWorkHash() {
+			if (!workLink || !['about', 'play-the-work'].includes(fragmentId(location.hash))) return false;
+			location.replace(workLink.href);
+			return true;
 		}
 
 		function setActive(index) {
 			active = index;
-			if (chapters[index].id === 'play-the-work' && editionsFrame && !editionsFrame.hasAttribute('src')) {
-				editionsFrame.src = editionsFrame.dataset.src;
-				editionsFrame.hidden = false;
-			}
 			links.forEach((link) => {
 				const selected = fragmentId(link.hash) === chapters[index].id;
 				link.dataset.active = String(selected);
@@ -319,6 +320,7 @@
 			// popstate and hashchange may both fire for the same traversal.
 			historyFrame = window.requestAnimationFrame(() => {
 				historyFrame = 0;
+				if (redirectLegacyWorkHash()) return;
 				const index = hashIndex();
 				if (index >= 0 || !location.hash) navigate(index >= 0 ? index : 0, { instant: true });
 			});
@@ -350,6 +352,7 @@
 			}
 		});
 
+		if (redirectLegacyWorkHash()) return;
 		const initial = hashIndex();
 		if (initial >= 0) navigate(initial, { instant: true });
 		else setActive(visibleIndex());

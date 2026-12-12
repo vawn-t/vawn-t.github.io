@@ -373,32 +373,6 @@ a:hover {
 	cursor: pointer;
 }
 
-.play-work {
-	background: var(--sage);
-	gap: 20px;
-}
-
-.play-work-stage {
-	width: 100%;
-}
-
-.play-work-frame {
-	width: 100%;
-	height: max(380px, calc(100svh - 420px));
-	border: 1px solid var(--sage-rule);
-}
-
-.play-work-frame:not([hidden]) {
-	display: block;
-}
-
-.play-work-direct {
-	display: inline-flex;
-	align-items: center;
-	min-height: 44px;
-	color: inherit;
-}
-
 .skills {
 	gap: 40px;
 }
@@ -603,10 +577,6 @@ a:hover {
 	.chapter h2 {
 		font-size: 48px;
 		line-height: 52px;
-	}
-
-	.play-work-frame {
-		height: clamp(420px, 66svh, 680px);
 	}
 
 	.skill-row {

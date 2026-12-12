@@ -25,7 +25,7 @@
     {
       "id": "portfolio",
       "topic": "Building the current public portfolio and how its interface works",
-      "facts": ["Vawn's portfolio is a working interface built with HTML, CSS and vanilla JavaScript.", "Its four chapters run horizontally on desktop and stack vertically on mobile.", "Each chapter has a shareable link; Contact can be linked directly.", "Desktop visitors can navigate chapters with Left and Right arrows, Home or End, and everyone can use the chapter links or Tab to reach controls."],
+      "facts": ["Vawn's portfolio is a working interface built with HTML, CSS and vanilla JavaScript.", "The Intro, Skills and Contact panels run horizontally on desktop and stack vertically on mobile.", "Each panel has a shareable link; Contact can be linked directly.", "Desktop visitors can navigate the home panels with Left and Right arrows, Home or End, and everyone can use the navigation links or Tab to reach controls.", "Play the work opens Misprint Studio as a full page; tabs link to Type Break, Field Frequency and Launchpad."],
       "sourceId": "portfolio",
       "reviewedAt": null
     }

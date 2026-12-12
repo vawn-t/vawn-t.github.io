@@ -1,34 +1,31 @@
 const { test: base, expect } = require('@playwright/test');
 
-const chapters = ['intro', 'play-the-work', 'skills', 'contact'];
+const chapters = ['intro', 'skills', 'contact'];
 const chapterLink = (page, id) => page.locator(`.chapter-nav a[href="#${id}"]`);
 const chapterHeading = (page, id) => page.locator(`#${id}`).getByRole('heading', { level: id === 'intro' ? 1 : 2 });
 
 for (const width of [390, 1440]) {
-  base(`Play the work opens Misprint and loads other games on demand at ${width}px`, async ({ page }) => {
+  base(`Play the work opens full-page and loads games on demand at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 850 });
     const requests = [];
     page.on('request', request => {
       const path = new URL(request.url()).pathname;
-      if (/^\/(misprint-studio|type-break|field-frequency|launchpad)\//.test(path)) requests.push(path);
+      if (request.isNavigationRequest() && /^\/(misprint-studio|type-break|field-frequency|launchpad)\/$/.test(path)) requests.push(path);
     });
     await page.goto('/');
     expect(requests).toEqual([]);
-    await chapterLink(page, 'play-the-work').click();
-    await expect(chapterLink(page, 'play-the-work')).toHaveAttribute('aria-current', 'location');
-    await expect(chapterHeading(page, 'play-the-work')).toHaveText('Play the work.');
-    const frame = page.frameLocator('.play-work-frame');
-    const tabs = frame.getByRole('navigation', { name: 'Interactive editions' });
+    await page.getByRole('link', { name: width === 390 ? 'Play the work' : '02 Play the work', exact: true }).click();
+    await expect(page).toHaveURL(/\/misprint-studio\/$/);
+    expect(requests).toEqual(['/misprint-studio/']);
+    const tabs = page.getByRole('navigation', { name: 'Interactive editions' });
     await expect(tabs.getByRole('link', { name: /Misprint Studio/ })).toHaveAttribute('aria-current', 'page');
-    expect(requests).toContain('/misprint-studio/');
-    expect(requests.every(path => path.startsWith('/misprint-studio/'))).toBe(true);
     await tabs.getByRole('link', { name: /Launchpad/ }).click();
-    await expect(tabs.getByRole('link', { name: /Launchpad/ })).toHaveAttribute('aria-current', 'page');
-    expect(requests).toContain('/launchpad/');
-    expect(requests.some(path => /^\/(type-break|field-frequency)\//.test(path))).toBe(false);
-    await expect(page).toHaveURL(/#play-the-work$/);
-    await frame.getByRole('link', { name: /Let's talk/ }).click();
-    await expect(page).toHaveURL(/#contact$/);
+    await expect(page).toHaveURL(/\/launchpad\/$/);
+    expect(requests).toEqual(['/misprint-studio/', '/launchpad/']);
+    await page.getByRole('navigation', { name: 'Portfolio chapters' }).getByRole('link', { name: '03 Skills' }).click();
+    await expect(page).toHaveURL(/#skills$/);
+    await page.goto('/#play-the-work');
+    await expect(page).toHaveURL(/\/misprint-studio\/$/);
   });
 }
 
@@ -55,7 +52,7 @@ const test = base.extend({
 async function openPortfolio(page, hash = '') {
   const response = await page.goto(`/${hash}`, { waitUntil: 'load' });
   expect(response.status()).toBe(200);
-  await expect(page.locator('.chapter')).toHaveCount(4);
+  await expect(page.locator('.chapter')).toHaveCount(chapters.length);
   await page.evaluate(() => document.fonts.ready);
 }
 
@@ -97,16 +94,13 @@ async function noHorizontalOverflow(page) {
 
 async function wheelOverChapters(page, deltaX, deltaY) {
   const box = await page.locator('.chapters').boundingBox();
-  // The game viewport handles its own scroll; the chapter gutter stays on the portfolio.
-  await page.mouse.move(box.x + 8, Math.min(box.y + box.height / 2, 500));
+  await page.mouse.move(box.x + box.width / 2, Math.min(box.y + box.height / 2, 500));
   await page.mouse.wheel(deltaX, deltaY);
 }
 
-test('desktop: all four chapter links, explore link and persistent header', async ({ page }) => {
+test('desktop: all home chapters and persistent header', async ({ page }) => {
   await openPortfolio(page);
   await activeChapter(page, 'intro');
-  await page.locator('.explore-link').click();
-  await activeChapter(page, 'play-the-work');
   for (const id of chapters) {
     await navigate(page, id);
     await expect(page.locator('.site-header')).toBeInViewport({ ratio: 1 });
@@ -122,11 +116,11 @@ test('desktop: native trackpad deltaX and wheel deltaY, including boundaries', a
   await openPortfolio(page);
   // Real browser wheel input, not a synthetic dispatchEvent.
   await wheelOverChapters(page, 1440, 0);
-  await activeChapter(page, 'play-the-work');
+  await activeChapter(page, 'skills');
   await wheelOverChapters(page, -1440, 0);
   await activeChapter(page, 'intro');
   await wheelOverChapters(page, 0, 900);
-  await activeChapter(page, 'play-the-work');
+  await activeChapter(page, 'skills');
   await navigate(page, 'contact');
   await wheelOverChapters(page, 0, 900);
   await activeChapter(page, 'contact');
@@ -140,15 +134,15 @@ for (const [width, delta] of [[984, 40], [1440, 120], [1920, 40]]) {
     await page.setViewportSize({ width, height: 900 });
     await openPortfolio(page);
     // No navigation clicks or large wheel deltas: reproduce normal mouse notches
-    // after every chapter settles, especially Play the work -> Skills -> Contact.
-    for (const id of ['play-the-work', 'skills', 'contact']) {
+    // after every chapter settles, especially Skills -> Contact.
+    for (const id of ['skills', 'contact']) {
       await wheelOverChapters(page, 0, delta);
       await activeChapter(page, id);
       await expect(page.locator('.chapters')).not.toHaveClass(/is-scrolling/);
     }
     await wheelOverChapters(page, 0, delta);
     await activeChapter(page, 'contact');
-    for (const id of ['skills', 'play-the-work', 'intro']) {
+    for (const id of ['skills', 'intro']) {
       await wheelOverChapters(page, 0, -delta);
       await activeChapter(page, id);
       await expect(page.locator('.chapters')).not.toHaveClass(/is-scrolling/);
@@ -196,7 +190,7 @@ test('wheel motion: one continuous ease-out with no idle pause or second acceler
   expect(second.length).toBeGreaterThan(0);
   expect(average(second), 'Motion decelerates instead of starting a second acceleration').toBeLessThan(average(first));
   expect(samples.at(-1).t, 'Animation has a bounded duration').toBeLessThan(700);
-  await activeChapter(page, 'play-the-work');
+  await activeChapter(page, 'skills');
   await expect(page.locator('.chapters')).not.toHaveClass(/is-scrolling/);
 });
 
@@ -208,8 +202,8 @@ test('wheel: every delta in a sustained gesture contributes to the destination',
       await new Promise(requestAnimationFrame);
     }
   });
-  await activeChapter(page, 'skills');
-  await expect(page).toHaveURL(/#skills$/);
+  await activeChapter(page, 'contact');
+  await expect(page).toHaveURL(/#contact$/);
   await expect(page.locator('.chapters')).not.toHaveClass(/is-scrolling/);
 });
 
@@ -242,11 +236,11 @@ test('wheel: continued input does not restart the same transition or skip a chap
   await openPortfolio(page);
   await page.locator('.chapters').evaluate(async main => {
     main.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true, cancelable: true }));
-    // The single transition is in progress, but Play the work has not yet arrived.
+    // The single transition is in progress, but Skills has not yet arrived.
     await new Promise(resolve => setTimeout(resolve, 200));
     main.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true, cancelable: true }));
   });
-  await activeChapter(page, 'play-the-work');
+  await activeChapter(page, 'skills');
   await expect(page.locator('.chapters')).not.toHaveClass(/is-scrolling/);
 });
 
@@ -255,11 +249,11 @@ test('wheel: line and page delta modes use consistent distances', async ({ page 
   await page.locator('.chapters').evaluate(main => {
     main.dispatchEvent(new WheelEvent('wheel', { deltaY: 3, deltaMode: 1, bubbles: true, cancelable: true }));
   });
-  await activeChapter(page, 'play-the-work');
+  await activeChapter(page, 'skills');
   await page.locator('.chapters').evaluate(main => {
     main.dispatchEvent(new WheelEvent('wheel', { deltaY: 1, deltaMode: 2, bubbles: true, cancelable: true }));
   });
-  await activeChapter(page, 'skills');
+  await activeChapter(page, 'contact');
 });
 
 test('short desktop: wheel scrolls vertically before changing chapters', async ({ page }) => {
@@ -274,14 +268,14 @@ test('short desktop: wheel scrolls vertically before changing chapters', async (
   )).toBeLessThanOrEqual(2);
   await expect(chapterLink(page, 'intro')).toHaveAttribute('aria-current', 'location');
   await wheelOverChapters(page, 0, 900);
-  await activeChapter(page, 'play-the-work');
+  await activeChapter(page, 'skills');
 });
 
 test('desktop: ArrowLeft/ArrowRight/Home/End keyboard navigation', async ({ page }) => {
   await openPortfolio(page);
   await page.locator('#main-content').focus();
   for (const [key, id] of [
-    ['ArrowRight', 'play-the-work'], ['ArrowRight', 'skills'], ['ArrowLeft', 'play-the-work'],
+    ['ArrowRight', 'skills'], ['ArrowRight', 'contact'], ['ArrowLeft', 'skills'],
     ['End', 'contact'], ['Home', 'intro'], ['ArrowLeft', 'intro'],
   ]) {
     await page.keyboard.press(key);
@@ -316,15 +310,15 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     await page.setViewportSize(viewport);
     await openPortfolio(page, '#skills');
     await activeChapter(page, 'skills');
-    await navigate(page, 'play-the-work');
+    await navigate(page, 'intro');
     await navigate(page, 'contact');
     await page.goBack();
-    await expect(page).toHaveURL(/#play-the-work$/);
-    await activeChapter(page, 'play-the-work');
+    await expect(page).toHaveURL(/#intro$/);
+    await activeChapter(page, 'intro');
     await page.goBack();
     await activeChapter(page, 'skills');
     await page.goForward();
-    await activeChapter(page, 'play-the-work');
+    await activeChapter(page, 'intro');
   });
 }
 
@@ -358,7 +352,7 @@ test('live desktop/mobile breakpoint resizing preserves navigation', async ({ pa
     await navigate(page, 'skills');
   }
   await wheelOverChapters(page, 0, -900);
-  await activeChapter(page, 'play-the-work');
+  await activeChapter(page, 'intro');
 });
 
 for (const [width, height] of [[320, 900], [390, 900], [767, 900], [768, 900],
