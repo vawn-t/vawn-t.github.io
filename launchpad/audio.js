@@ -14,6 +14,7 @@ export function createLaunchpadAudio() {
   let context;
   let unlocking;
   let output;
+  let padAnalyser;
   let noise;
   let loop;
   const voices = new Set();
@@ -28,6 +29,7 @@ export function createLaunchpadAudio() {
         const nextContext = new Audio();
         stop();
         noise = undefined;
+        padAnalyser = undefined;
         context = nextContext;
       }
       if (context.state === "running") return Promise.resolve();
@@ -81,9 +83,17 @@ export function createLaunchpadAudio() {
   }
 
   function play(index, preset, time, owner) {
+    const kit = preset.kit ?? 1;
     if (voices.size >= MAX_VOICES) voices.values().next().value.end(true);
     const bus = context.createGain();
     bus.connect(voiceBus());
+    if (!owner || preset.performPads) {
+      if (!padAnalyser) {
+        padAnalyser = context.createAnalyser();
+        padAnalyser.fftSize = 2048;
+      }
+      bus.connect(padAnalyser);
+    }
     const nodes = [bus];
     const sources = [];
     let pending = 0;
@@ -152,20 +162,20 @@ export function createLaunchpadAudio() {
 
     try {
       if (index === 0) {
-        osc("sine", 165, envelope(bus, 0.60, 0.003, 0.32), 0.32, 42, 0.13);
+        osc("sine", 165 * kit, envelope(bus, 0.60, 0.003, 0.32), 0.32, 42 * kit, 0.13);
       } else if (index === 1) {
         const gain = envelope(bus, 0.33, 0.002, 0.19);
         gain.gain.setValueAtTime(0.035, time + 0.012);
         gain.gain.linearRampToValueAtTime(0.26, time + 0.016);
         gain.gain.setValueAtTime(0.028, time + 0.026);
         gain.gain.linearRampToValueAtTime(0.21, time + 0.030);
-        hiss(filter("bandpass", 1450, 0.7, gain), 0.19);
+        hiss(filter("bandpass", 1450 * kit, 0.7, gain), 0.19);
       } else if (index === 2) {
-        hiss(filter("highpass", 7200, 0.65, envelope(bus, 0.17, 0.001, 0.075)), 0.075);
+        hiss(filter("highpass", 7200 * kit, 0.65, envelope(bus, 0.17, 0.001, 0.075)), 0.075);
       } else if (index === 3) {
-        hiss(filter("highpass", 5000, 0.75, envelope(bus, 0.16, 0.003, 0.52)), 0.52);
+        hiss(filter("highpass", 5000 * kit, 0.75, envelope(bus, 0.16, 0.003, 0.52)), 0.52);
         const shimmer = envelope(bus, 0.022, 0.002, 0.36);
-        for (const f of [3187, 4739, 6413]) osc("sine", f, shimmer, 0.36);
+        for (const f of [3187, 4739, 6413]) osc("sine", f * kit, shimmer, 0.36);
       } else if (index <= 7) {
         const n = index - 4;
         const f = hz(degree(preset, n) - 12);
@@ -173,6 +183,11 @@ export function createLaunchpadAudio() {
         const tone = filter("lowpass", 650 + n * 260, 0.75, gain, 155 + n * 38, 0.27);
         osc(n % 2 ? "square" : "sawtooth", f, tone, 0.36);
         osc("sine", f, envelope(bus, 0.11, 0.01, 0.34), 0.34);
+      } else if (index <= 11 && preset.woodblock) {
+        const f = hz(degree(preset, index - 8) + 36);
+        osc('sine', f * 1.07, envelope(bus, 0.26, 0.001, 0.13), 0.16, f, 0.013);
+        osc('sine', f * 2.73, envelope(bus, 0.12, 0.001, 0.048), 0.055);
+        hiss(filter('bandpass', 2500, 1.6, envelope(bus, 0.13, 0.001, 0.018)), 0.02);
       } else if (index <= 11) {
         const n = index - 8;
         const f = hz(degree(preset, n) + 12);
@@ -187,8 +202,8 @@ export function createLaunchpadAudio() {
         for (const d of [n, n + 2, n + 4]) osc("triangle", hz(degree(preset, d)), tone, 0.78);
       } else {
         const gain = envelope(bus, 0.26, 0.25, 0.95);
-        hiss(filter("bandpass", 350, 1.8, gain, 7600, 0.8), 0.95);
-        osc("sine", 240, envelope(bus, 0.07, 0.12, 0.64), 0.64, 2300, 0.54);
+        hiss(filter("bandpass", 350 * kit, 1.8, gain, 7600 * kit, 0.8), 0.95);
+        osc("sine", 240 * kit, envelope(bus, 0.07, 0.12, 0.64), 0.64, 2300 * kit, 0.54);
       }
     } catch (error) {
       end(true);
@@ -204,12 +219,12 @@ export function createLaunchpadAudio() {
 
   function start(preset, onStep) {
     requireRunning();
-    const duration = 15 / preset.bpm;
+    const duration = 60 / preset.bpm / (preset.subdivisions ?? 4);
     if (!Number.isFinite(duration) || duration <= 0) throw new RangeError("Preset BPM must be finite and positive.");
     if (onStep != null && typeof onStep !== "function") throw new TypeError("onStep must be a function.");
     // Snapshot the pattern so an edit does not change events already queued in Web Audio.
     const pattern = preset.steps.map((pads) => [...pads]);
-    const sound = { root: preset.root, scale: [...preset.scale] };
+    const sound = { root: preset.root, scale: [...preset.scale], kit: preset.kit, woodblock: preset.woodblock, performPads: preset.performPads };
     cancelLoop();
     const run = { timer: undefined, next: 0, lamps: [], anchor: context.currentTime + START_LEAD };
     loop = run;
@@ -223,8 +238,8 @@ export function createLaunchpadAudio() {
       for (let budget = 32; budget > 0; budget--) {
         const time = run.anchor + run.next * duration;
         if (time > now + LOOKAHEAD) break;
-        const step = run.next++ % 16;
-        for (const index of pattern[step]) play(index, sound, time, run);
+        const step = run.next++;
+        for (const index of pattern[step % pattern.length]) play(index, sound, time, run);
         if (onStep) run.lamps.push({ step, time });
       }
 
@@ -263,5 +278,9 @@ export function createLaunchpadAudio() {
     for (const voice of voices) voice.end(true);
   }
 
-  return { unlock, hit, start, stop };
+  function readPadWave(buffer) {
+    padAnalyser?.getFloatTimeDomainData(buffer);
+  }
+
+  return { unlock, hit, start, stop, readPadWave };
 }
