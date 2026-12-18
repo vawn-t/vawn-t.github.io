@@ -335,3 +335,90 @@ h1 > span { display: block; }
   .pad-grid button { transition: none; }
   .pad-grid button:active, .pad-grid button.is-hit { transform: none; }
 }
+
+/* Keep the instrument on screen; only its score scrolls. */
+html { height: 100%; overflow: hidden; }
+body { height: 100dvh; min-height: 0; overflow: hidden; }
+.masthead, .editions, footer { flex-shrink: 0; }
+.work { min-height: 0; position: relative; grid-template-rows: auto minmax(0, 1fr); align-items: stretch; padding-block: 16px; gap: 12px 30px; }
+.intro-copy { font-size: 14px; }
+h1 { font-size: clamp(55px, 16vh, 118px); margin-block: 6px 12px; }
+.guide { min-height: 0; display: flex; flex-direction: column; }
+.beat-chart-scroll { min-height: 0; max-height: none; flex: 1; overscroll-behavior: contain; }
+.instrument { min-height: 0; display: flex; flex-direction: column; padding: 12px; }
+.pad-grid { flex: 1; min-height: 0; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.pad-grid button { min-height: 44px; padding: 5px 9px; }
+.pad-grid kbd { font-size: clamp(20px, 3vh, 32px); }
+.pad-grid button span { font-size: 12px; }
+.deck-head { padding-bottom: 6px; }
+.deck-controls { padding-block: 6px; }
+.poster-mark { margin-top: 6px; padding: 4px; }
+.poster-mark svg { height: clamp(24px, 5vh, 54px); }
+.deck-foot { padding-top: 6px; }
+#open-guide, #close-guide { display: none; min-height: 44px; padding: 6px 12px; border: 1px solid currentColor; border-radius: 3px; font: 700 14px Figtree, sans-serif; cursor: pointer; }
+#open-guide { background: transparent; color: var(--paper); margin-left: auto; }
+#close-guide { background: var(--paper); color: var(--ink); align-self: flex-end; }
+@media (max-height: 800px) {
+  .editions { padding-top: 4px; }
+  .intro-copy { display: none; }
+  .guide li { margin-top: 3px; font-size: 13px; }
+  .track-display { padding: 4px 8px; }
+  #track-info { display: none; }
+}
+@media (max-width: 820px), (max-height: 580px) {
+  .masthead, .chapters { padding-block: 0; }
+  .editions { padding-top: 0; }
+  .editions p { display: none; }
+  .editions ul { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 8px; }
+  .editions small { display: none; }
+  .work { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-template-areas: 'deck'; padding: 8px var(--gutter) 12px; max-width: 850px; }
+  .intro, .deck-jump { display: none; }
+  .work > .guide { display: none; }
+  #open-guide { display: block; }
+  .help-open > .guide { display: flex; position: absolute; inset: 8px var(--gutter) 12px; z-index: 2; padding: 10px; background: var(--paper); border: 1px solid var(--ink); border-radius: 6px; }
+  .help-open #close-guide { display: block; }
+  .help-open > .instrument { visibility: hidden; }
+  .deck-head h2 { font-size: 23px; }
+  .deck-head { padding-bottom: 0; }
+  .track-field label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .track-display { display: none; }
+  .pad-grid { margin-top: 6px; }
+  .play-cue { min-height: 2.6em; margin-top: 3px; }
+  .phone-layout { margin-top: 3px; padding: 0; }
+  .slide-surface { min-height: 0; flex: 1; margin-top: 6px; }
+  .slide-help { margin-block: 4px; font-size: 12px; }
+  .note-strip button { min-height: 60px; }
+  .drum-title { margin-block: 4px; }
+  #sound-status, .last-pad { font-size: 11px; }
+  .last-pad { min-height: 0; }
+  .deck-foot { min-height: 26px; }
+  .chapters { font-size: 12px; gap: 4px; }
+}
+@media (max-height: 650px) and (max-width: 820px) {
+  .instrument { padding: 6px 8px; }
+  .deck-head h2 { display: none; }
+  .deck-head { height: 44px; }
+  .poster-mark { margin-top: 0; padding: 0; }
+  .poster-mark svg { height: 24px; }
+  .pad-grid button { padding: 3px 5px; }
+  .pad-grid kbd { font-size: 20px; }
+}
+
+@media (max-height: 650px) and (max-width: 820px) {
+  .masthead { display: none; }
+  .work { padding-bottom: 8px; }
+}
+@media (max-height: 480px) and (min-width: 600px) {
+  .masthead { display: none; }
+  .instrument { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); grid-template-rows: 44px 56px 28px minmax(25px,1fr) 26px; gap: 2px 14px; padding: 8px; }
+  .deck-head { grid-column: 1; grid-row: 1; }
+  .deck-controls { grid-column: 1; grid-row: 2; }
+  .poster-mark { grid-column: 1; grid-row: 3; margin: 0; padding: 0; }
+  .poster-mark svg { height: 24px; }
+  .play-cue { grid-column: 1; grid-row: 4; margin: 0; }
+  .deck-foot { grid-column: 1; grid-row: 5; padding: 0; }
+  .phone-layout { display: none; }
+  .pad-grid, .slide-surface { grid-column: 2; grid-row: 1 / -1; margin: 0; }
+  .pad-grid button { padding: 3px 6px; }
+  .pad-grid button kbd { font-size: 20px; }
+}

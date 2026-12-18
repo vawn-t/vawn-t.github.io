@@ -322,3 +322,16 @@ window.addEventListener('pagehide', () => stop('Paused while away. Play a pad or
 
 renderPreset();
 renderLayout();
+const openGuide = document.getElementById('open-guide');
+const closeGuide = document.getElementById('close-guide');
+function toggleGuide(open) {
+  document.getElementById('work').classList.toggle('help-open', open);
+  openGuide.setAttribute('aria-expanded', String(open));
+  if (open) closeGuide.focus();
+  else openGuide.focus();
+}
+openGuide.addEventListener('click', () => toggleGuide(true));
+closeGuide.addEventListener('click', () => toggleGuide(false));
+closeGuide.addEventListener('keydown', event => {
+  if (event.key === 'Escape') toggleGuide(false);
+});

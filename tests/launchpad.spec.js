@@ -193,8 +193,8 @@ test.describe('touch', () => {
     await page.locator('#slide-layout').tap();
     await page.evaluate(() => document.fonts.ready);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-    await page.getByRole('link', { name: 'Jump to sampler' }).tap();
-    await expect(page).toHaveURL(/#instrument$/);
+    await expect(page.locator('#instrument')).toBeInViewport();
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
     await expect(page.getByRole('button', { name: 'Slide' })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByRole('group', { name: 'Sound pads' })).toBeHidden();
     await page.getByRole('group', { name: 'Drums' }).getByRole('button', { name: 'Kick' }).tap();

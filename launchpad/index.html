@@ -6,8 +6,8 @@
   <meta name="description" content="Play three original tracks and a synth cover on Vawn's 16-pad browser instrument. Use your keyboard or tap the pads.">
   <title>Launchpad - Vawn</title>
   <link rel="icon" href="../assets/images/favicon.ico">
-  <link rel="stylesheet" href="./launchpad.css?v=performance-3">
-  <script type="module" src="./launchpad.js?v=animals-first-1"></script>
+  <link rel="stylesheet" href="./launchpad.css?v=viewport-1">
+  <script type="module" src="./launchpad.js?v=viewport-1"></script>
 </head>
 <body>
   <header class="masthead">
@@ -33,7 +33,8 @@
       <a class="deck-jump" href="#instrument">Jump to sampler <span aria-hidden="true">&#8595;</span></a>
     </header>
 
-    <aside class="guide" aria-labelledby="guide-title">
+    <aside id="play-guide-panel" class="guide" aria-labelledby="guide-title">
+      <button id="close-guide" type="button">Back to pads</button>
       <h2 id="guide-title">Play the whole track</h2>
       <ol id="play-guide">
         <li>Choose a track and press Play to start the loop.</li>
@@ -52,6 +53,7 @@
     <section id="instrument" class="instrument" tabindex="0" aria-label="Launchpad instrument" aria-describedby="play-guide">
       <div class="deck-head">
         <h2>Sampler deck</h2>
+        <button id="open-guide" type="button" aria-controls="play-guide-panel" aria-expanded="false">Guide</button>
         <div class="beat-lamps" aria-hidden="true">
           <span data-beat="0"></span><span data-beat="1"></span><span data-beat="2"></span><span data-beat="3"></span>
         </div>
